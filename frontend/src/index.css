@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #F3E4E3;
+    color: #141414;
+    overflow-x: hidden;
+  }
+
+  .font-poster {
+    font-family: "Anton", Impact, sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  .font-grotesk {
+    font-family: "Space Grotesk", "Inter", sans-serif;
+  }
+}
+
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes eqPulse {
+  0%, 100% { height: 4px; }
+  50% { height: 14px; }
+}
+
+.animate-msg-in {
+  animation: panelFadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 24s linear infinite;
+}
+
+.eq-bar-1 { animation: eqPulse 0.65s ease-in-out infinite; }
+.eq-bar-2 { animation: eqPulse 0.65s ease-in-out 0.15s infinite; }
+.eq-bar-3 { animation: eqPulse 0.65s ease-in-out 0.3s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-msg-in,
+  .animate-marquee,
+  .eq-bar-1,
+  .eq-bar-2,
+  .eq-bar-3 {
+    animation: none !important;
+    transition: none !important;
+  }
+}
