@@ -1,40 +1,30 @@
-# AVATAR EdTech Tutor
+# Avatar EdTech Tutor
 
-The project has two separate apps:
+Avatar is a React and Express study app. Use Guided Explain to learn a concept, Teach-Back to practise explaining it, or Active Quiz to test recall. Use the language menu and browser voice on a supported browser; microphone access needs HTTPS or localhost.
 
-- **Backend:** `backend/` — Node.js and Express API. It serves `/api/health` and `/api/tutor/converse` on port `5001` by default.
-- **Frontend:** `frontend/` — React and Vite app. It sends API requests to `VITE_API_BASE` and defaults to `http://localhost:5001`.
+## Try it locally
 
-The backend uses AWS Bedrock when configured. It can also use an OpenAI-compatible endpoint. With no provider credentials configured, it returns a clear local fallback reply instead of failing. Voice input and playback use browser speech features; microphone access works on `localhost` and secure sites. Browser and operating-system support for each language can vary.
+Use Node.js 24. In two terminals at the repository root:
 
-## Run locally
-
-Use two PowerShell terminals.
-
-In the first terminal, start the backend:
-
-```powershell
-cd C:\Users\Lenovo\Avatar\avatar-edtech\backend
-npm install
-npm run dev
+```sh
+npm --prefix backend ci
+npm --prefix backend run dev
 ```
 
-In the second terminal, start the frontend:
-
-```powershell
-cd C:\Users\Lenovo\Avatar\avatar-edtech\frontend
-npm install
-npm run dev
+```sh
+npm --prefix frontend ci
+npm --prefix frontend run dev
 ```
 
-Check backend health in a third terminal:
+Open the URL printed by Vite. Its dev server proxies the tutor API to port 5001. Try the **Deadlocks & Prevention** or **Ohm’s Law** starter. Without a configured AI provider, Avatar offers built-in English examples and an Ohm’s law quiz; it does not generate arbitrary answers or grade teach-backs. Notes and other response languages require an AI provider.
 
-```powershell
-Invoke-RestMethod http://localhost:5001/api/health
+## Run the production build
+
+```sh
+npm --prefix frontend run build
+npm --prefix backend start
 ```
 
-Copy `backend/.env.example` to `backend/.env` and configure AWS credentials or an LLM endpoint to enable AI-generated answers. AWS credentials can also come from an AWS profile, web identity, or container credentials. Do not put credentials in the frontend.
+Express serves the built frontend and API on the same port (5001 by default). The root Dockerfile supports the same setup. On a host that assigns a port, Express uses `PORT`. Use `/api/health` for health checks. A separate frontend host can still set `VITE_API_BASE` at build time.
 
-To use a different backend URL, copy `frontend/.env.example` to `frontend/.env` and set `VITE_API_BASE`.
-
-These commands keep the development servers running while their terminals are open. For a machine restart or unattended hosting, deploy the frontend and backend to a hosting service or configure a process manager for the backend; local development servers do not run as Windows services.
+To turn on generated answers, use the variables from `backend/.env.example` with a supported AWS Bedrock model or an OpenAI-compatible endpoint. Set secrets only on the backend; do not put them in the repo or frontend. Before exposing a credential-backed API publicly, configure the host's access and usage controls.

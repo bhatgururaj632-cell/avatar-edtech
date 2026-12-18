@@ -1,3 +1,4 @@
+import { demoReply } from "./demo.js";
 import { BedrockRuntimeClient, ConverseCommand } from "@aws-sdk/client-bedrock-runtime";
 import cors from "cors";
 import dotenv from "dotenv";
@@ -5,6 +6,7 @@ import express from "express";
 import { existsSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 dotenv.config();
 
@@ -53,21 +55,6 @@ function buildSystemPrompt({ topic, mode, notes, language }) {
   }
 
   return parts.join("\n");
-}
-
-function getFallbackReply({ topic, mode, notes }) {
-  const noteHint = notes.trim()
-    ? ` Your notes are loaded, so they will be used when an AI provider is connected.`
-    : "";
-  const setupHint = " Add AWS Bedrock credentials or set an LLM endpoint in backend/.env to enable AI replies.";
-
-  if (mode === "teach-back") {
-    return `I am ready to review your explanation of ${topic || "this topic"}. An AI provider is not connected yet, so I cannot check it automatically.${noteHint}${setupHint}`;
-  }
-  if (mode === "quiz") {
-    return `Let's start a quick quiz on ${topic || "this topic"}. An AI provider is not connected yet, so I cannot check answers automatically.${noteHint}${setupHint}`;
-  }
-  return `I am ready to help you learn ${topic || "this topic"}. An AI provider is not connected yet, so I cannot generate a full explanation.${noteHint}${setupHint}`;
 }
 
 function getConfiguredProvider() {
@@ -135,7 +122,8 @@ async function callBedrock({ systemPrompt, messages }) {
         content: [{ text: content }],
       })),
       inferenceConfig: { maxTokens: 500, temperature: 0.4 },
-    })
+    }),
+    { abortSignal: AbortSignal.timeout(30000) }
   );
   const reply = response.output?.message?.content
     ?.map((block) => block.text || "")
@@ -182,7 +170,7 @@ app.post("/api/tutor/converse", async (req, res) => {
 
   const provider = getConfiguredProvider();
   if (!provider) {
-    return res.json({ reply: getFallbackReply({ topic, mode, notes }), provider: "local-fallback" });
+    return res.json({ ...demoReply({ topic, mode, language, messages: recentMessages }), provider: "local-fallback" });
   }
 
   try {
@@ -194,10 +182,13 @@ app.post("/api/tutor/converse", async (req, res) => {
     return res.json({ reply, provider });
   } catch (error) {
     console.error(`Tutor provider request failed (${provider}):`, error.message);
-    const message = provider === "bedrock" ? getBedrockErrorMessage(error) : error.message;
+    const message = provider === "bedrock" ? getBedrockErrorMessage(error) : "The AI provider could not complete this request. Please try again.";
     return res.status(502).json({ error: message });
   }
 });
+
+const webDir = fileURLToPath(new URL("../frontend/dist/", import.meta.url));
+if (existsSync(webDir)) app.use(express.static(webDir));
 
 app.listen(PORT, () => {
   console.log(`Avatar backend listening at http://localhost:${PORT}`);
