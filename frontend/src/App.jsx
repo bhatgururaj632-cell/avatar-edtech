@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
-const API_BASE = import.meta.env.VITE_API_BASE || "http://localhost:5001";
+const API_BASE = (import.meta.env.VITE_API_BASE || "").replace(/\/$/, "");
 
 const MODES = [
   {
@@ -23,7 +23,7 @@ const MODES = [
     id: "quiz",
     label: "Active Quiz",
     tag: "QUIZ",
-    desc: "Rapid one-by-one active recall drill with scoring",
+    desc: "One focused question at a time",
     dotColor: "bg-amber-600",
     banner: "Active Quiz Mode — Practise recall with one question at a time.",
   },
@@ -86,7 +86,6 @@ function createNewSession(topic = "Deadlocks & Prevention (OS)", mode = "explain
     topic,
     mode,
     messages: [],
-    mastery: 20,
     quizScore: { correct: 0, total: 0, streak: 0 },
     rubric: DEFAULT_RUBRIC.map((r) => ({ ...r })),
     updatedAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
@@ -359,6 +358,9 @@ export default function App() {
   const speechRecognitionRef = useRef(null);
   const voiceSessionRef = useRef(false);
   const voiceSpeakingRef = useRef(false);
+  const voiceSendRef = useRef(null);
+  const voiceOnRef = useRef(true);
+  const requestPendingRef = useRef(false);
 
   const chatEndRef = useRef(null);
   const fileInputRef = useRef(null);
@@ -405,17 +407,17 @@ export default function App() {
     fetch(`${API_BASE}/api/health`)
       .then((r) => r.json())
       .then((data) => setStatus(data))
-      .catch(() => setError("The tutor server is not running. Start the backend on port 5001."));
+      .catch(() => setError("The tutor is unreachable right now. Try refreshing in a moment."));
   }, []);
 
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    chatEndRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }, [activeSession?.messages, loading, callStatus]);
 
   useEffect(
     () => () => {
       voiceSessionRef.current = false;
-      speechRecognitionRef.current?.stop();
+      speechRecognitionRef.current?.abort();
       window.speechSynthesis?.cancel();
     },
     []
@@ -477,7 +479,7 @@ export default function App() {
       `# AVATAR Study Summary — ${activeSession.topic}`,
       `- **Session Title:** ${activeSession.title}`,
       `- **Mode:** ${selectedModeObj.label}`,
-      `- **Concept Mastery:** ${activeSession.mastery}%`,
+      `- **Your messages:** ${activeSession.messages.filter((m) => m.role === "user").length}`,
       `- **Exported:** ${new Date().toLocaleString()}`,
       "",
       "---",
@@ -532,7 +534,11 @@ export default function App() {
   }
 
   function startVoiceCall() {
-    if (callStatus !== "idle") return;
+    if (callStatus !== "idle" || requestPendingRef.current) return;
+    if (!window.isSecureContext) {
+      setError("Microphone access requires HTTPS or localhost. You can still type a question.");
+      return;
+    }
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRecognition) {
       setError("Voice input is not supported in this browser. Try a current version of Chrome or Edge.");
@@ -550,14 +556,18 @@ export default function App() {
     recognition.maxAlternatives = 1;
     speechRecognitionRef.current = recognition;
 
+    recognition.onstart = () => {
+      if (speechRecognitionRef.current === recognition) setCallStatus("connected");
+    };
     recognition.onresult = (event) => {
+      if (speechRecognitionRef.current !== recognition || !voiceSessionRef.current || requestPendingRef.current) return;
       const transcript = event.results?.[event.resultIndex]?.[0]?.transcript?.trim();
       if (!transcript) return;
       voiceSpeakingRef.current = true;
-      sendMessage(transcript, null, null, false, true);
+      voiceSendRef.current?.(transcript, null, null, false, true);
     };
     recognition.onerror = (event) => {
-      if (event.error === "no-speech" || event.error === "aborted") return;
+      if (speechRecognitionRef.current !== recognition || event.error === "no-speech" || event.error === "aborted") return;
       voiceSessionRef.current = false;
       speechRecognitionRef.current = null;
       setCallStatus("idle");
@@ -568,11 +578,10 @@ export default function App() {
       }
     };
     recognition.onend = () => {
-      if (voiceSessionRef.current && !voiceSpeakingRef.current) resumeVoiceListening();
+      if (speechRecognitionRef.current === recognition && voiceSessionRef.current && !voiceSpeakingRef.current) resumeVoiceListening();
     };
     try {
       recognition.start();
-      setCallStatus("connected");
     } catch (err) {
       voiceSessionRef.current = false;
       speechRecognitionRef.current = null;
@@ -586,8 +595,9 @@ export default function App() {
   function endVoiceCall() {
     voiceSessionRef.current = false;
     voiceSpeakingRef.current = false;
-    speechRecognitionRef.current?.stop();
+    const recognition = speechRecognitionRef.current;
     speechRecognitionRef.current = null;
+    recognition?.abort();
     setCallStatus("idle");
     stopAudio();
   }
@@ -625,7 +635,8 @@ export default function App() {
 
   async function sendMessage(text, overrideTopic = null, overrideMode = null, isQuizChoice = false, viaVoice = false) {
     const trimmed = text.trim();
-    if (!trimmed || loading) return;
+    if (!trimmed || requestPendingRef.current) return;
+    requestPendingRef.current = true;
 
     const currentTopic = overrideTopic || activeSession.topic;
     const currentMode = overrideMode || mode;
@@ -662,6 +673,7 @@ export default function App() {
 
       const res = await fetch(`${API_BASE}/api/tutor/converse`, {
         method: "POST",
+        signal: AbortSignal.timeout(45000),
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           topic: currentTopic,
@@ -678,80 +690,42 @@ export default function App() {
       const finalMsgs = [...updatedMsgs, { role: "assistant", content: replyText }];
 
       updateActiveSession((s) => {
-        const nextRubric =
-          currentMode === "teach-back" && s.messages.length >= 1
-            ? s.rubric.map((item, idx) =>
-                idx <= Math.min(3, Math.floor(finalMsgs.length / 2)) ? { ...item, checked: true } : item
-              )
-            : s.rubric;
-
-        let nextQuiz = s.quizScore || { correct: 0, total: 0, streak: 0 };
-        if (isQuizChoice) {
-          const isCorrect = /\b(correct|spot on|well done|exact|right answer|great job)\b/i.test(replyText);
-          nextQuiz = {
-            total: nextQuiz.total + 1,
-            correct: nextQuiz.correct + (isCorrect ? 1 : 0),
-            streak: isCorrect ? nextQuiz.streak + 1 : 0,
-          };
+        let nextQuiz = s.verifiedQuizScore || { correct: 0, total: 0, streak: 0 };
+        if (typeof data.quizResult?.correct === "boolean") {
+          const correct = data.quizResult.correct;
+          nextQuiz = { total: nextQuiz.total + 1, correct: nextQuiz.correct + Number(correct), streak: correct ? nextQuiz.streak + 1 : 0 };
         }
 
         return {
           ...s,
           messages: finalMsgs,
-          rubric: nextRubric,
-          quizScore: nextQuiz,
-          mastery: Math.min(100, s.mastery + (currentMode === "teach-back" ? 15 : 10)),
+          verifiedQuizScore: nextQuiz,
         };
       });
 
-      if (voiceOn || voiceSessionRef.current) speakReply(replyText, finalMsgs.length - 1);
+      if (voiceOnRef.current && (!viaVoice || voiceSessionRef.current)) speakReply(replyText, finalMsgs.length - 1);
+      else if (viaVoice) resumeVoiceListening();
     } catch (err) {
-      setError(err.message);
+      setError(err.name === "TimeoutError" ? "The tutor took too long to reply. Please try again." : err.message);
       if (viaVoice) resumeVoiceListening();
     } finally {
+      requestPendingRef.current = false;
       setLoading(false);
     }
   }
 
+  useEffect(() => { voiceSendRef.current = sendMessage; });
+
   return (
-    <div className="h-screen w-screen overflow-hidden bg-gradient-to-b from-[#F4E6E5] via-[#EEDCDC] to-[#DECBC9] text-[#141414] flex flex-col relative">
-      {/* DECORATIVE LOOPING ORANGE RIBBONS ON LEFT & RIGHT EDGES (EXACT REFERENCE STYLE) */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 220 520"
-        fill="none"
-        className="pointer-events-none fixed left-0 top-24 w-28 sm:w-40 h-auto z-0 opacity-95"
-      >
-        <path
-          d="M -25 20 C 95 45, 130 165, 35 215 C -30 250, -35 160, 45 170 C 135 182, 145 315, 35 375 C -20 405, -25 460, 15 500"
-          stroke="#E54E0E"
-          strokeWidth="14"
-          strokeLinecap="round"
-        />
-      </svg>
-
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 240 520"
-        fill="none"
-        className="pointer-events-none fixed right-0 top-12 w-32 sm:w-44 h-auto z-0 opacity-95"
-      >
-        <path
-          d="M 260 15 C 145 55, 110 175, 200 225 C 260 258, 265 160, 175 175 C 85 190, 85 330, 205 385 C 255 408, 255 465, 215 505"
-          stroke="#E54E0E"
-          strokeWidth="14"
-          strokeLinecap="round"
-        />
-      </svg>
-
+    <div className="avatar-shell h-dvh w-full overflow-hidden text-[#252620] flex flex-col relative">
       {/* EDITORIAL TOP HEADER BAR */}
-      <header className="h-16 shrink-0 px-4 sm:px-8 flex items-center justify-between gap-3 z-30 relative">
+      <header className="avatar-header shrink-0 px-3 sm:px-8 flex items-center justify-between gap-2 z-30 relative">
         {/* Left White Pill Tabs ('Sessions' & 'Study Tools' — matching 'Work' & 'About us' pills) */}
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setDrawerTab((t) => (t === "sessions" ? null : "sessions"))}
-            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition shadow-2xs cursor-pointer ${
+            className={`px-2 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition shadow-2xs cursor-pointer ${
               drawerTab === "sessions"
                 ? "bg-[#141414] text-[#FAF6F5]"
                 : "bg-[#FAF6F5] hover:bg-white text-[#141414] border border-[#141414]/10"
@@ -763,7 +737,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setDrawerTab((t) => (t === "tools" ? null : "tools"))}
-            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition shadow-2xs flex items-center gap-1.5 cursor-pointer ${
+            className={`px-2 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition shadow-2xs flex items-center gap-1.5 cursor-pointer ${
               drawerTab === "tools"
                 ? "bg-[#141414] text-[#FAF6F5]"
                 : "bg-[#FAF6F5] hover:bg-white text-[#141414] border border-[#141414]/10"
@@ -787,7 +761,7 @@ export default function App() {
         <button
           type="button"
           onClick={() => handleNewChat("Deadlocks & Prevention (OS)", "explain")}
-          className="font-poster text-2xl sm:text-3xl tracking-wide text-[#E54E0E] hover:opacity-85 transition select-none cursor-pointer"
+          className="avatar-brand font-grotesk font-bold text-lg sm:text-2xl tracking-tight text-[#8B330E] hover:opacity-85 transition select-none cursor-pointer"
         >
           AVATAR
         </button>
@@ -797,7 +771,7 @@ export default function App() {
           <div className="hidden xl:flex flex-col items-end text-[10px] leading-tight font-medium text-[#141414]/75">
             <span className="flex items-center gap-1.5">
               <span className={`w-1.5 h-1.5 rounded-full ${status.aiConfigured ? "bg-emerald-600" : "bg-amber-600"}`} />
-              {status.aiConfigured ? `AI: ${status.provider}` : "Local reply mode"}
+              {status.aiConfigured ? `AI: ${status.provider}` : "Practice demo"}
             </span>
             <span className="flex items-center gap-1.5">
               <span
@@ -833,7 +807,7 @@ export default function App() {
                       key={l.code}
                       type="button"
                       onClick={() => {
-                        stopAudio();
+                        endVoiceCall();
                         setLanguage(l.code);
                         setLangMenuOpen(false);
                       }}
@@ -857,8 +831,9 @@ export default function App() {
             type="button"
             onClick={() => {
               const next = !voiceOn;
+              voiceOnRef.current = next;
               setVoiceOn(next);
-              if (!next) stopAudio();
+              if (!next) { stopAudio(); if (voiceSessionRef.current) resumeVoiceListening(); }
             }}
             className="pl-3.5 pr-1.5 py-1 rounded-full bg-[#141414] hover:bg-[#262626] text-[#FAF6F5] text-xs font-semibold flex items-center gap-2 shadow-sm transition cursor-pointer"
           >
@@ -991,6 +966,7 @@ export default function App() {
                         onClick={() => {
                           if (!isEditing) {
                             stopAudio();
+                            endVoiceCall();
                             setActiveId(s.id);
                             setDrawerTab(null);
                           }
@@ -1054,17 +1030,9 @@ export default function App() {
 
             {/* Concept Mastery Footer */}
             <div className="pt-4 border-t border-[#141414]/15 space-y-2.5">
-              <div>
-                <div className="flex justify-between items-center text-xs font-bold mb-1.5">
-                  <span>Concept Mastery</span>
-                  <span className="text-[#E54E0E]">{activeSession.mastery}%</span>
-                </div>
-                <div className="w-full h-2.5 rounded-full bg-[#E5D3D2] overflow-hidden border border-[#141414]/20">
-                  <div
-                    className="h-full bg-[#E54E0E] rounded-full transition-all duration-500"
-                    style={{ width: `${activeSession.mastery}%` }}
-                  />
-                </div>
+              <div className="flex justify-between text-xs font-bold">
+                <span>Your messages</span>
+                <span>{activeSession.messages.filter((m) => m.role === "user").length}</span>
               </div>
 
               {activeSession.messages.length > 0 && (
@@ -1116,35 +1084,17 @@ export default function App() {
         <div className="max-w-4xl mx-auto">
           {activeSession.messages.length === 0 ? (
             /* BOLD RETRO-EDITORIAL HERO SECTION */
-            <div className="pt-2 pb-4 flex flex-col items-center text-center animate-msg-in">
-              {/* Giant Condensed Burnt-Orange Headline + Tilted Black Sticker Badges */}
-              <div className="relative inline-block max-w-3xl mx-auto select-none">
-                <h1 className="font-poster text-[44px] sm:text-[68px] md:text-[82px] leading-[0.94] uppercase text-[#E54E0E] tracking-tight">
-                  CONCEPTS PEOPLE
-                  <br />
-                  REMEMBER
-                </h1>
-
-                {/* Tilted Black Pill Sticker 1 (Top Center) */}
-                <span className="hidden sm:inline-block absolute top-[34%] left-[44%] -translate-x-1/2 -rotate-2 px-3.5 py-1 rounded-full bg-[#141414] text-[#FAF6F5] text-xs font-semibold shadow-md">
-                  voice-first AI
-                </span>
-
-                {/* Tilted Black Pill Sticker 2 (Middle Left) */}
-                <span className="hidden sm:inline-block absolute top-[54%] left-[14%] -rotate-6 px-3.5 py-1 rounded-full bg-[#141414] text-[#FAF6F5] text-xs font-semibold shadow-md">
-                  {status.aiConfigured ? `AI: ${status.provider}` : "Local replies"}
-                </span>
-
-                {/* Tilted Black Pill Sticker 3 (Bottom Right) */}
-                <span className="hidden sm:inline-block absolute -bottom-2 right-[10%] -rotate-3 px-4 py-1 rounded-full bg-[#141414] text-[#FAF6F5] text-xs font-semibold shadow-md">
-                  Ask · Learn · Grow
-                </span>
+            <div className="pt-4 sm:pt-9 pb-5 flex flex-col items-center text-center animate-msg-in">
+              <div className="w-full max-w-3xl rounded-[28px] border border-[#D5B9B2] bg-[#FFF9F6] px-5 py-5 sm:px-8 sm:py-7 grid sm:grid-cols-[1.25fr_1fr] items-center text-left gap-2 sm:gap-5">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#9B320F]">Your study space</p>
+                  <h1 className="font-grotesk text-3xl sm:text-5xl font-bold leading-[1.05] tracking-tight mt-2">Understand it.<br />Explain it back.</h1>
+                  <p className="mt-3 max-w-md text-sm leading-relaxed text-[#51423C]">Get an explanation, teach it in your own words, or take a quick quiz.</p>
+                  <p className="mt-3 text-xs font-semibold text-[#75351E]">{status.aiConfigured ? "AI tutor available" : "Practice demo · built-in English examples"}</p>
+                </div>
+                <div className="hidden sm:block"><EditorialPlacardIllustration /></div>
               </div>
-
-              {/* Walking Placard Characters + Companion Cats Illustration */}
-              <div className="mt-2 sm:mt-3 w-full">
-                <EditorialPlacardIllustration />
-              </div>
+              <h2 className="w-full max-w-3xl mt-4 text-left font-grotesk text-base font-bold">Try a topic</h2>
 
               {/* Compact 2x2 Interactive Starter Cards */}
               <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full max-w-3xl text-left">
@@ -1153,7 +1103,7 @@ export default function App() {
                     key={card.title}
                     type="button"
                     onClick={() => sendMessage(card.prompt, card.topic, card.mode)}
-                    className="group p-3.5 rounded-2xl bg-[#FAF6F5]/95 hover:bg-[#141414] border-2 border-[#141414] shadow-2xs hover:-translate-y-0.5 transition-all flex items-center justify-between gap-3 cursor-pointer"
+                    className="group text-left p-3.5 rounded-2xl bg-[#FFF9F6] hover:bg-[#141414] border border-[#D5B9B2] hover:-translate-y-0.5 transition-[background-color,transform,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-[#9B320F] flex items-center justify-between gap-3 cursor-pointer"
                   >
                     <div className="min-w-0">
                       <div className="text-[10px] font-bold uppercase tracking-wider text-[#E54E0E] group-hover:text-[#FF7A45]">
@@ -1214,7 +1164,7 @@ export default function App() {
 
                 {mode === "quiz" && (
                   <span className="font-mono text-[11px] font-bold bg-[#141414] text-white px-2.5 py-0.5 rounded-full">
-                    Score {activeSession.quizScore?.correct || 0}/{activeSession.quizScore?.total || 0} · Streak {activeSession.quizScore?.streak || 0}
+                    {activeSession.verifiedQuizScore?.total > 0 ? `Demo score ${activeSession.verifiedQuizScore.correct}/${activeSession.verifiedQuizScore.total}` : "Practice quiz"}
                   </span>
                 )}
               </div>
@@ -1350,25 +1300,8 @@ export default function App() {
 
       {/* CURVED BURNT-ORANGE BOTTOM TICKER BAND + FLOATING COMMAND COMPOSER */}
       <div className="shrink-0 relative z-20 pt-2">
-        {/* Subtle Curved Orange Marquee Strip matching the bottom wave in the reference image */}
-        <div className="overflow-hidden bg-[#E54E0E] text-[#FAF6F5] py-1 border-t-2 border-[#141414] select-none">
-          <div className="animate-marquee font-grotesk text-xs font-bold tracking-wide">
-            <span className="mx-6">AVATAR AI — Concepts people remember</span>
-            <span className="mx-6">•</span>
-            <span className="mx-6">Browser voice · AWS Bedrock or your chosen AI service</span>
-            <span className="mx-6">•</span>
-            <span className="mx-6">Ask · Learn · Grow in 5 Indian Languages</span>
-            <span className="mx-6">•</span>
-            <span className="mx-6">AVATAR AI — Concepts people remember</span>
-            <span className="mx-6">•</span>
-            <span className="mx-6">Browser voice · AWS Bedrock or your chosen AI service</span>
-            <span className="mx-6">•</span>
-            <span className="mx-6">Ask · Learn · Grow in 5 Indian Languages</span>
-          </div>
-        </div>
-
         {/* Floating Composer Dock */}
-        <div className="bg-[#E54E0E] px-3.5 sm:px-8 pb-3.5 pt-2">
+        <div className="avatar-dock px-3.5 sm:px-8 pb-3.5 pt-2">
           <div className="max-w-3xl mx-auto">
             {error && (
               <div className="mb-2 px-4 py-2 rounded-full bg-[#141414] text-[#FAF6F5] text-xs font-medium flex items-center justify-between gap-3">
@@ -1388,12 +1321,13 @@ export default function App() {
                 e.preventDefault();
                 sendMessage(inputText);
               }}
-              className="rounded-3xl sm:rounded-full bg-[#FAF6F5] border-2 border-[#141414] shadow-lg p-1.5 flex flex-wrap sm:flex-nowrap items-center gap-1.5 relative"
+              className="rounded-3xl sm:rounded-full bg-[#FAF6F5] border border-[#CBBAB1] shadow-sm p-1.5 flex flex-wrap sm:flex-nowrap items-center gap-1.5 relative"
             >
               {/* Upload Attachment '+' */}
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
+                aria-label="Upload study notes"
                 title="Upload notes or study file"
                 className="w-9 h-9 rounded-full bg-white hover:bg-[#141414] text-[#141414] hover:text-white border border-[#141414]/20 flex items-center justify-center text-lg font-bold shrink-0 transition cursor-pointer"
               >
@@ -1451,8 +1385,9 @@ export default function App() {
               <input
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
-                placeholder={`Type a question or start voice in ${selectedLangObj.label}...`}
-                className="flex-1 min-w-[160px] bg-transparent px-2.5 py-1.5 text-sm font-medium text-[#141414] placeholder:text-[#141414]/45 focus:outline-none"
+                aria-label="Your question"
+                placeholder="Type a question…"
+                className="avatar-question flex-1 min-w-[160px] bg-transparent px-2.5 py-1.5 text-sm font-medium text-[#141414] placeholder:text-[#141414]/45 focus:outline-none"
               />
 
               {/* Live Voice Call Button + Send Button */}
