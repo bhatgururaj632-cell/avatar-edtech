@@ -66,6 +66,10 @@ function basicMath(questionText) {
 const question = "Ohm’s Law practice: A 6 Ω resistor has 12 V across it. What current flows?\nA) 0.5 A\nB) 2 A\nC) 6 A\nD) 72 A";
 export function demoReply({topic, mode, language, messages}) {
   const last = messages.at(-1)?.content ?? "";
+  const greeting = last.split("\n", 1)[0].trim();
+  if (/^(?:hi+|hey+|hello+|good (?:morning|afternoon|evening)|hi there|hey there|hello there)[!.,?\s]*$/iu.test(greeting)) {
+    return {reply: "Hi! I’m Avatar. Ask me a school question, like ‘How do plants make food?’ or ‘What’s 15% of 200?’"};
+  }
   if (language !== "en-IN") return {reply: "The built-in practice examples are in English. Select English to try them. Other languages require a connected AI provider."};
   if (mode === "explain") {
     const direct = basicMath(last);
