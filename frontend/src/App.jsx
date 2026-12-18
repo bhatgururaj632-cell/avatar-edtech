@@ -1089,8 +1089,8 @@ export default function App() {
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#9B320F]">Your study space</p>
                   <h1 className="font-grotesk text-3xl sm:text-5xl font-bold leading-[1.05] tracking-tight mt-2">Understand it.<br />Explain it back.</h1>
-                  <p className="mt-3 max-w-md text-sm leading-relaxed text-[#51423C]">Get an explanation, teach it in your own words, or take a quick quiz.</p>
-                  <p className="mt-3 text-xs font-semibold text-[#75351E]">{status.aiConfigured ? "AI tutor available" : "Practice demo · built-in English examples"}</p>
+                  <p className="mt-3 max-w-md text-sm leading-relaxed text-[#51423C]">Ask a school question up to Class 10, try a starter lesson, or take a quick quiz.</p>
+                  <p className="mt-3 text-xs font-semibold text-[#75351E]">{status.aiConfigured ? "AI tutor available" : "School Q&A · built-in English answers"}</p>
                 </div>
                 <div className="hidden sm:block"><EditorialPlacardIllustration /></div>
               </div>
@@ -1386,7 +1386,7 @@ export default function App() {
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
                 aria-label="Your question"
-                placeholder="Type a question…"
+                placeholder="Ask a school question…"
                 className="avatar-question flex-1 min-w-[160px] bg-transparent px-2.5 py-1.5 text-sm font-medium text-[#141414] placeholder:text-[#141414]/45 focus:outline-none"
               />
 
