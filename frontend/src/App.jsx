@@ -8,7 +8,7 @@ const MODES = [
     label: "Guided Explain",
     tag: "EXPLAIN",
     desc: "Analogy first, core intuition second, plus check question",
-    dotColor: "bg-[#E54E0E]",
+    dotColor: "bg-[#FF6A2B]",
     banner: "Guided Explain Mode — Analogy-first explanations with step-by-step intuition checks.",
   },
   {
@@ -124,24 +124,24 @@ function EditorialPlacardIllustration() {
       {/* Left Walking Companion Cat */}
       <g transform="translate(26, 136)">
         <path d="M 10 35 C 0 28, -2 16, 6 12" stroke="#141414" strokeWidth="3.5" strokeLinecap="round" />
-        <ellipse cx="34" cy="40" rx="22" ry="12" fill="#E54E0E" stroke="#141414" strokeWidth="2.5" />
-        <circle cx="55" cy="28" r="11" fill="#E54E0E" stroke="#141414" strokeWidth="2.5" />
-        <polygon points="47,20 49,10 55,18" fill="#E54E0E" stroke="#141414" strokeWidth="2.2" />
-        <polygon points="57,18 62,10 64,20" fill="#E54E0E" stroke="#141414" strokeWidth="2.2" />
+        <ellipse cx="34" cy="40" rx="22" ry="12" fill="#FF6A2B" stroke="#141414" strokeWidth="2.5" />
+        <circle cx="55" cy="28" r="11" fill="#FF6A2B" stroke="#141414" strokeWidth="2.5" />
+        <polygon points="47,20 49,10 55,18" fill="#FF6A2B" stroke="#141414" strokeWidth="2.2" />
+        <polygon points="57,18 62,10 64,20" fill="#FF6A2B" stroke="#141414" strokeWidth="2.2" />
         <circle cx="59" cy="27" r="1.8" fill="#141414" />
         <path d="M 20 50 L 16 68 M 30 51 L 32 68 M 44 50 L 42 68 M 52 48 L 58 66" stroke="#141414" strokeWidth="3" strokeLinecap="round" />
-        <path d="M 24 34 L 27 42 M 33 33 L 35 42 M 41 34 L 43 41" stroke="#FAF6F5" strokeWidth="2" strokeLinecap="round" />
+        <path d="M 24 34 L 27 42 M 33 33 L 35 42 M 41 34 L 43 41" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" />
       </g>
 
       {/* Left Character Carrying 'AVA' Sign */}
       <g transform="translate(150, 14)">
         {/* Legs */}
         <path d="M 42 126 L 26 184 L 14 188" stroke="#141414" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M 42 126 L 26 184" stroke="#FAF6F5" strokeWidth="7" strokeLinecap="round" />
+        <path d="M 42 126 L 26 184" stroke="#FFFFFF" strokeWidth="7" strokeLinecap="round" />
         <path d="M 56 126 L 72 184 L 84 188" stroke="#141414" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M 56 126 L 72 184" stroke="#FAF6F5" strokeWidth="7" strokeLinecap="round" />
+        <path d="M 56 126 L 72 184" stroke="#FFFFFF" strokeWidth="7" strokeLinecap="round" />
         {/* Torso */}
-        <rect x="33" y="54" width="32" height="74" rx="12" fill="#E54E0E" stroke="#141414" strokeWidth="2.5" />
+        <rect x="33" y="54" width="32" height="74" rx="12" fill="#FF6A2B" stroke="#141414" strokeWidth="2.5" />
         {/* Head */}
         <circle cx="49" cy="34" r="14" fill="#F6C3B0" stroke="#141414" strokeWidth="2.5" />
         <path d="M 35 30 C 36 16, 62 16, 63 30 C 57 24, 42 24, 35 30 Z" fill="#6E2C1B" stroke="#141414" strokeWidth="2" />
@@ -149,8 +149,8 @@ function EditorialPlacardIllustration() {
         <rect x="44" y="29" width="16" height="6" rx="2" fill="#141414" />
         {/* Placard Board 'AVA' */}
         <g transform="rotate(-3 52 92)">
-          <rect x="10" y="64" width="84" height="54" rx="4" fill="#FAF6F5" stroke="#141414" strokeWidth="2.5" />
-          <text x="52" y="99" textAnchor="middle" fill="#E54E0E" fontFamily="Space Grotesk, sans-serif" fontWeight="800" fontSize="24" letterSpacing="1">
+          <rect x="10" y="64" width="84" height="54" rx="4" fill="#FFFFFF" stroke="#141414" strokeWidth="2.5" />
+          <text x="52" y="99" textAnchor="middle" fill="#FF6A2B" fontFamily="Space Grotesk, sans-serif" fontWeight="800" fontSize="24" letterSpacing="1">
             AVA
           </text>
         </g>
@@ -162,11 +162,11 @@ function EditorialPlacardIllustration() {
       <g transform="translate(274, 16)">
         {/* Legs in Burnt Orange Trousers */}
         <path d="M 44 124 L 30 182 L 18 186" stroke="#141414" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M 44 124 L 30 182" stroke="#E54E0E" strokeWidth="7" strokeLinecap="round" />
+        <path d="M 44 124 L 30 182" stroke="#FF6A2B" strokeWidth="7" strokeLinecap="round" />
         <path d="M 58 124 L 74 182 L 86 186" stroke="#141414" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M 58 124 L 74 182" stroke="#E54E0E" strokeWidth="7" strokeLinecap="round" />
+        <path d="M 58 124 L 74 182" stroke="#FF6A2B" strokeWidth="7" strokeLinecap="round" />
         {/* Torso */}
-        <rect x="35" y="54" width="32" height="72" rx="12" fill="#FAF6F5" stroke="#141414" strokeWidth="2.5" />
+        <rect x="35" y="54" width="32" height="72" rx="12" fill="#FFFFFF" stroke="#141414" strokeWidth="2.5" />
         {/* Hair & Head */}
         <path d="M 35 28 C 32 42, 34 54, 40 58 L 62 58 C 66 50, 66 36, 62 26 Z" fill="#6E2C1B" stroke="#141414" strokeWidth="2.2" />
         <circle cx="48" cy="33" r="13" fill="#F6C3B0" stroke="#141414" strokeWidth="2.5" />
@@ -175,8 +175,8 @@ function EditorialPlacardIllustration() {
         <polygon points="48,10 31,17 48,23 65,17" fill="#141414" />
         {/* Placard Board 'TAR' */}
         <g transform="rotate(3 54 90)">
-          <rect x="12" y="62" width="84" height="54" rx="4" fill="#FAF6F5" stroke="#141414" strokeWidth="2.5" />
-          <text x="54" y="97" textAnchor="middle" fill="#E54E0E" fontFamily="Space Grotesk, sans-serif" fontWeight="800" fontSize="24" letterSpacing="1">
+          <rect x="12" y="62" width="84" height="54" rx="4" fill="#FFFFFF" stroke="#141414" strokeWidth="2.5" />
+          <text x="54" y="97" textAnchor="middle" fill="#FF6A2B" fontFamily="Space Grotesk, sans-serif" fontWeight="800" fontSize="24" letterSpacing="1">
             TAR
           </text>
         </g>
@@ -188,9 +188,9 @@ function EditorialPlacardIllustration() {
       {/* Right Walking Tuxedo Cat */}
       <g transform="translate(425, 134)">
         <path d="M 62 34 C 72 24, 74 14, 66 10" stroke="#141414" strokeWidth="3.5" strokeLinecap="round" />
-        <ellipse cx="38" cy="40" rx="22" ry="12" fill="#FAF6F5" stroke="#141414" strokeWidth="2.5" />
+        <ellipse cx="38" cy="40" rx="22" ry="12" fill="#FFFFFF" stroke="#141414" strokeWidth="2.5" />
         <path d="M 32 29 C 38 29, 44 33, 44 40 L 28 40 Z" fill="#141414" />
-        <circle cx="17" cy="28" r="11" fill="#FAF6F5" stroke="#141414" strokeWidth="2.5" />
+        <circle cx="17" cy="28" r="11" fill="#FFFFFF" stroke="#141414" strokeWidth="2.5" />
         <path d="M 8 24 C 12 18, 19 18, 22 25 Z" fill="#141414" />
         <polygon points="9,20 11,10 17,18" fill="#141414" />
         <polygon points="19,18 24,10 26,20" fill="#141414" />
@@ -237,7 +237,7 @@ function RichMessageBody({ text }) {
         return (
           <code
             key={`${keyPrefix}_${idx}`}
-            className="px-1.5 py-0.5 mx-0.5 rounded bg-[#F3E4E3] text-[#C83E06] font-mono text-xs border border-[#E54E0E]/25"
+            className="px-1.5 py-0.5 mx-0.5 rounded bg-[#EEF2F7] text-[#C83E06] font-mono text-xs border border-[#FF6A2B]/25"
           >
             {tok.slice(1, -1)}
           </code>
@@ -247,7 +247,7 @@ function RichMessageBody({ text }) {
         return (
           <span
             key={`${keyPrefix}_${idx}`}
-            className="px-1.5 py-0.5 mx-0.5 rounded bg-[#141414] text-[#FAF6F5] font-mono text-xs"
+            className="px-1.5 py-0.5 mx-0.5 rounded bg-[#141414] text-[#FFFFFF] font-mono text-xs"
           >
             {tok.slice(1, -1)}
           </span>
@@ -263,7 +263,7 @@ function RichMessageBody({ text }) {
         if (seg.type === "code") {
           const isCopied = copiedBlock === sIdx;
           return (
-            <div key={sIdx} className="rounded-2xl overflow-hidden border-2 border-[#141414] bg-[#141414] text-[#FAF6F5] my-2.5">
+            <div key={sIdx} className="rounded-2xl overflow-hidden border-2 border-[#141414] bg-[#141414] text-[#FFFFFF] my-2.5">
               <div className="flex items-center justify-between px-3.5 py-1.5 bg-[#222222] text-[11px] text-[#E5C9C7] border-b border-white/10">
                 <span className="font-mono uppercase tracking-wider text-[#FF7A45]">{seg.lang}</span>
                 <button
@@ -278,7 +278,7 @@ function RichMessageBody({ text }) {
                   {isCopied ? "Copied" : "Copy code"}
                 </button>
               </div>
-              <pre className="p-3.5 text-xs font-mono overflow-x-auto leading-relaxed text-[#FAF6F5]">
+              <pre className="p-3.5 text-xs font-mono overflow-x-auto leading-relaxed text-[#FFFFFF]">
                 <code>{seg.content}</code>
               </pre>
             </div>
@@ -301,7 +301,7 @@ function RichMessageBody({ text }) {
               if (trimmed.startsWith("- ") || trimmed.startsWith("* ")) {
                 return (
                   <div key={lIdx} className="flex items-start gap-2 pl-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#E54E0E] mt-2 shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF6A2B] mt-2 shrink-0" />
                     <span>{renderInline(trimmed.slice(2), `${sIdx}_${lIdx}`)}</span>
                   </div>
                 );
@@ -315,7 +315,156 @@ function RichMessageBody({ text }) {
   );
 }
 
+
+// On-device tutor. Only load the runtime and weights after consent.
+let tutorModel;
+async function prepareTutor(progress) {
+  if(tutorModel) return;
+  const url = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2/dist/transformers.min.js';
+  const {pipeline,env}=await import(/* @vite-ignore */ url);
+  env.allowLocalModels=false;
+  tutorModel=await pipeline('text-generation','onnx-community/Qwen2.5-0.5B-Instruct',{
+    dtype:'q4',device:'wasm',progress_callback:e=>{
+      if(e.status==='progress' && e.file.endsWith('.onnx')) progress('Downloading '+Math.round(e.progress)+'%');
+    }
+  });
+}
+async function askLocal(messages,topic,mode,language,notes){
+  const task=mode==='quiz'?'Ask one quiz question or check the previous answer.':mode==='teach-back'?'Check the explanation and give constructive feedback.':'Answer the latest question clearly with an example.';
+  const history=messages.slice(-5).map(m=>({role:m.role,content:m.content.slice(0,1200)}));
+  const result=await tutorModel([{role:'system',content:'You are Avatar, a helpful tutor. '+task+' Answer in '+language+'. Topic if relevant: '+topic+'. Say when unsure. Study notes: '+notes.slice(0,1800)},...history],{max_new_tokens:320,do_sample:false});
+  const reply=result[0].generated_text.at(-1).content;
+  if(!reply?.trim()) throw Error('No reply. Try a shorter question.');
+  return {reply};
+}
+const subjects=['Mathematics','Physics','Biology','Computing','Chemistry','English'];
+const marks=['M3 19L10 4h4l7 15H3 M7 12h10','M12 2v20M2 12h20M5 5l14 14M5 19L19 5','M4 3c0 12 16 6 16 18M20 3c0 12-16 6-16 18M5 6h14M5 18h14','M8 5l-6 7 6 7m8-14 6 7-6 7M14 3l-4 18','M9 3h6M10 3v7L4 20h16l-6-10V3M7 15h10','M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14'];
+const lessons=['Photosynthesis','Ohm’s Law','Deadlocks & Prevention (OS)','Gravity','Fractions','Probability'];
+const ridge='M-180 530 C150 245 327 720 710 567 S1100 398 1250 535 S1530 590 1620 430';
+function Waves(){
+ return <svg aria-hidden="true" className="waves" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+ <defs><radialGradient id="veil"><stop offset="35%" stopColor="white" stopOpacity="0"/><stop offset="100%" stopColor="white"/></radialGradient>
+ <mask id="quiet"><rect width="1440" height="900" fill="url(#veil)"/></mask></defs>
+ <g mask="url(#quiet)" opacity=".72">{Array.from({length:12},(_,i)=>{
+ const y=[-40,48,115,194,265,325,400,462,531,602,686,765][i];
+ return <path key={i} stroke={i%3?'#94a3b8':'#5b6b8c'} opacity={i<6?.42:.76} strokeWidth="1.4"
+ style={{animationDuration:18+i+'s',animationDelay:-i*3.4+'s',animationDirection:i%2?'reverse':'normal'}}
+ d={'M-180 '+y+' C150 '+(y-235+i*9)+' 330 '+(y+240-i*5)+' 710 '+(y+50)+' S1100 '+(y-155+i*10)+' 1250 '+(y+15)+' S1530 '+(y+80)+' 1620 '+(y-90)}/>
+ })}</g>
+ <g className="ridge"><path d={ridge} stroke="#ff6a2b" strokeWidth="1.9"/><circle r="5" fill="#ff6a2b" style={{offsetPath:'path("'+ridge+'")'}}/></g></svg>
+}
+function Landing({open}){
+ const [menu,setMenu]=useState(false), [idx,select]=useState(1);
+ const drag=useRef(0);
+ return <main className="avhome" id="home">
+ <section className="sky"><Waves/>
+ <nav><a href="#home" className="brand"><i/>Avatar</a>
+ <div className={menu?'links shown':'links'} onClick={()=>setMenu(false)}>
+ <a href="#lessons">Lessons ↘</a><a href="#guide">How it works</a><a href="#faq">FAQ</a>
+ </div>
+ <button className="pill small" onClick={()=>open()}>Open tutor ↗</button>
+ <button aria-label="Menu" aria-expanded={menu} className="hamb" onClick={()=>setMenu(!menu)}>{menu?'×':'☰'}</button></nav>
+ <div className="pitch"><small>Personal study companion</small>
+ <h1>Make every concept click.</h1>
+ <p>Ask a question, explain it back, or take a quick quiz.<br/> Learn at your own pace with Avatar.</p>
+ <div className="actions"><button className="pill" onClick={()=>open('General studies')}>Start learning free</button>
+ <a className="pill ghost" href="#lessons">Explore lessons <span>↓</span></a></div></div>
+ <footer><small>Explore subjects</small><div>{subjects.map((s,i)=><button key={s} onClick={()=>open(s)}><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" strokeWidth="1.8"><path d={marks[i]}/></svg>{s}</button>)}</div></footer>
+ </section>
+ <section className="catalog" id="lessons"><small>Lesson library</small><h2>Pick a starting point.</h2>
+ <div className="orbit" onPointerDown={e=>drag.current=e.clientX} onPointerUp={e=>{const dx=e.clientX-drag.current;if(Math.abs(dx)>32)select(idx-Math.sign(dx))}}>
+ {lessons.map((s,i)=>{const n=((i-idx)%6+9)%6-3;
+ return <button key={s} style={{'--n':n,background:['#dce6df','#ffdfcd','#dae2ee','#e7def0','#f4e9d4','#e4e5ea'][i],opacity:Math.abs(n)>2?0:1}} tabIndex={n===0?0:-1} onClick={e=>{if(e.detail&&Math.abs(e.clientX-drag.current)>32)return;open(s)}}>
+ <svg viewBox="-110 -110 220 220" fill="none" stroke="currentColor" strokeWidth=".9">{Array.from({length:24},(_,k)=><ellipse key={k} rx={90-k*(i%3)} ry={20+i*6} transform={'rotate('+k*(5+i)+') translate('+Math.sin(k/5)*16+' 0)'}/>)}</svg>{s}</button>})}</div>
+ <div className="steps"><button aria-label="Previous lesson" onClick={()=>select(idx-1)}>←</button><span aria-live="polite">{((idx%6+6)%6)+1} / 6</span><button aria-label="Next lesson" onClick={()=>select(idx+1)}>→</button></div></section>
+ <section id="guide"><small>How it works</small><h2>One idea, three ways to learn.</h2>{['Guided Explain|Break a topic into simple examples.','Teach-Back|Explain it in your own words and check for gaps.','Active Quiz|Test yourself one question at a time.'].map((s,i)=><button key={s} onClick={()=>open('Ohm’s Law',['explain','teach-back','quiz'][i])}><small>0{i+1}</small><strong>{s.split('|')[0]}</strong>{s.split('|')[1]} ↗</button>)}</section>
+ <section id="faq"><h2>Common questions</h2>
+ <details><summary>Is Avatar free?</summary>Yes. Try built-in English lessons or enable Device AI inside the tutor. The optional model downloads several hundred MB and needs sufficient memory. Data charges may apply.</details>
+ <details><summary>What can I ask?</summary>Built-in practice covers selected topics and an Ohm’s Law quiz. Device AI can try other questions and use notes. It can make mistakes, especially with calculations and other languages.</details>
+ <details><summary>Where are my chats saved?</summary>Recent sessions stay in this browser. Device AI processes typed questions locally. Practice mode sends questions and notes to the Avatar server. Voice features depend on your browser.</details>
+ <a href="#home">Back to top ↑</a></section></main>
+}
+
+const theme=<style>{`@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=JetBrains+Mono&family=Instrument+Serif&display=swap');
+.avhome,.avatar-shell.avatar-shell{background:#eef2f7!important;color:#141a24;font-family:Inter,sans-serif}
+.avatar-shell .avatar-header,.avatar-shell .avatar-dock{background:#f9fbff;border-color:#ccd5df}
+.avhome *{box-sizing:border-box}
+.avhome button,.avatar-shell button{cursor:pointer}
+.avhome a{color:inherit;text-decoration:none}
+.avhome .sky{height:100svh;min-height:740px;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#eef2f7,#e6ebf2)}
+.waves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.waves g[mask] path,.ridge{animation:drifting 24s ease-in-out -6s infinite}
+.ridge{filter:drop-shadow(0 0 8px #ff6a2b99)}
+.ridge circle{animation:traveller 26s ease-in-out -6s infinite}
+.freeze .waves *,.waves.freeze *{animation-play-state:paused!important}
+@keyframes drifting{0%,100%{transform:translate(-3%,6px)}50%{transform:translate(3%,-9px)}}
+@keyframes traveller{0%,100%{offset-distance:45%}50%{offset-distance:54%}}
+.avhome nav,.links,.brand,.actions,.avhome footer div,.avhome footer button,.steps{display:flex;align-items:center;justify-content:center;gap:32px}
+.avhome nav{position:relative;z-index:4;margin:auto;width:90%;max-width:1280px;justify-content:space-between;padding:25px 0;font-size:15px;font-weight:500}
+.links{color:#475569}.links a:hover{color:black}
+.brand{font:700 28px 'Instrument Sans',sans-serif;letter-spacing:-1px;gap:10px}
+.brand i{border:2px solid #ff6a2b;border-radius:50%;padding:8px}
+.brand i:before{content:'';display:block;width:8px;height:8px;border-radius:50%;background:#ff6a2b}
+.avhome .pill{display:inline-flex;justify-content:center;gap:14px;align-items:center;background:#ff6a2b;color:white;padding:15px 30px;border-radius:60px;font:500 16px Inter,sans-serif;transition:.25s}
+.avhome .small{padding:11px 20px;font-size:15px}
+.avhome .pill:hover{background:#e55920;transform:scale(1.03)}
+.avhome .ghost,.avhome .ghost:hover{background:transparent;color:#334155;border:1px solid #94a3b8}
+.avhome .ghost:hover{border-color:#141a24}
+.hamb{display:none}
+.pitch,.avhome footer{position:absolute;text-align:center;width:100%}
+.pitch{top:21%;padding:0 22px}
+.avhome small,.steps{font:12px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.16em;color:#475569}
+.pitch h1{font:700 clamp(40px,5vw,68px)/1.05 'Instrument Sans',sans-serif;letter-spacing:-.055em;margin:19px auto}
+.pitch p{font:400 20px/1.55 Inter,sans-serif;color:#475569;margin:0 auto 30px;max-width:640px}
+.actions{gap:14px}
+.pitch>*{animation:rise .8s ease-out backwards}
+.pitch p{animation-delay:.2s}.actions{animation-delay:.4s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.avhome footer{bottom:0;padding:28px 12px 42px;background:#eef2f7df;border-top:1px solid #94a3b844}
+.avhome footer small{font-size:10px}
+.avhome footer div{margin:20px auto 0;gap:4vw;flex-wrap:wrap}
+.avhome footer button{font:700 21px 'Instrument Sans',sans-serif;letter-spacing:-.04em;color:#69798e;gap:7px}
+.avhome footer button:hover{color:black}
+.avhome section:not(.sky){padding:90px 9vw;overflow:hidden}
+.avhome h2{font:400 clamp(43px,6vw,80px)/1 'Instrument Serif',Georgia,serif;letter-spacing:-.035em;margin:18px 0 45px}
+.catalog{text-align:center;background:#fafaf7}
+.orbit{position:relative;height:400px;touch-action:pan-y}
+.orbit button{position:absolute;left:50%;top:0;width:275px;height:320px;padding:25px;border-radius:22px;font:600 21px 'Instrument Sans',sans-serif;transform:translateX(calc(-50% + var(--n)*110%)) translateY(calc(var(--n)*var(--n)*28px)) rotate(calc(var(--n)*9deg));transition:.65s cubic-bezier(.16,1,.3,1);user-select:none}
+.orbit svg{width:100%;margin-bottom:14px}
+.steps button{font-size:22px;border:1px solid #94a3b8;width:46px;height:46px;border-radius:50%}
+#guide{background:#141a24;color:white}
+#guide small{color:#ff986b}
+#guide button{display:grid;grid-template-columns:8% 35% auto;align-items:center;text-align:left;width:100%;padding:28px 0;border-top:1px solid #ffffff44}
+#guide strong{font-size:24px}
+#guide button:hover{color:#ff986b}
+#faq details{border-top:1px solid #94a3b8;padding:24px 0;line-height:1.7}
+#faq summary{font-weight:600;cursor:pointer;font-size:19px}
+#faq a{display:inline-block;margin-top:40px}
+.device{display:block;background:#141a24;color:white;padding:9px 16px;border-radius:30px;font:500 13px Inter,sans-serif;margin:6px auto;max-width:94%}
+@media(max-width:760px){
+.avhome .small,.links{display:none}.hamb{display:block;font-size:24px}
+.links.shown{display:grid;position:absolute;top:78px;right:0;background:white;padding:22px;border-radius:16px;gap:18px}
+.pitch{top:17%}.pitch h1{font-size:40px;max-width:345px}.pitch p{font-size:17px;max-width:380px}.pitch br{display:none}
+.actions{flex-direction:column;gap:10px}.actions .pill{width:100%;max-width:380px}
+.avhome footer{padding:19px 8px 28px}.avhome footer div{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 0}
+.avhome footer button{font-size:clamp(12px,3.6vw,18px);gap:3px}.avhome footer svg{width:16px}
+.waves{top:11%}.avhome .sky{min-height:820px}.waves g[mask]{opacity:.35}
+#guide button{display:block}#guide strong{display:block;margin:8px 0}
+.orbit button{width:235px;height:288px}.orbit{height:340px}
+}
+@media(prefers-reduced-motion:reduce){.avhome *{animation:none!important;transition:none!important}.ridge circle{offset-distance:51%}}`}</style>;
 export default function App() {
+ const [home,showHome]=useState(true);
+ const [local,setLocal]=useState(false);
+ const [progress,setProgress]=useState('');
+ async function enable(){
+   if(local){setLocal(false);return}
+   if(!tutorModel&&!window.confirm('Download a free AI model (several hundred MB)? Use Wi-Fi. Answers run on this device and can be inaccurate.'))return;
+   setProgress('Loading model…');setError('');
+   try{await prepareTutor(setProgress);setLocal(true)}
+   catch{setError('Could not load Device AI. Check memory and connection. Practice is still available.')}
+   finally{setProgress('')}
+ }
   const [sessions, setSessions] = useState(() => {
     try {
       const saved =
@@ -671,6 +820,9 @@ export default function App() {
 
       const apiMessages = [...activeSession.messages, { role: "user", content: modeHint }];
 
+      let data;
+      if(local) data=await askLocal(apiMessages,currentTopic,currentMode,selectedLangObj.label,notes);
+      else {
       const res = await fetch(`${API_BASE}/api/tutor/converse`, {
         method: "POST",
         signal: AbortSignal.timeout(45000),
@@ -683,9 +835,10 @@ export default function App() {
           messages: apiMessages,
         }),
       });
-      const data = await res.json();
+      data = await res.json();
       if (!res.ok) throw new Error(data.error || "The tutor could not reply. Try again.");
 
+      }
       const replyText = data.reply || "";
       const finalMsgs = [...updatedMsgs, { role: "assistant", content: replyText }];
 
@@ -716,9 +869,10 @@ export default function App() {
 
   useEffect(() => { voiceSendRef.current = sendMessage; });
 
+  if(home)return <>{theme}<Landing open={(topic,method)=>{if(topic)handleNewChat(topic,method);showHome(false);window.scrollTo(0,0)}}/></>;
   return (
     <div className="avatar-shell h-dvh w-full overflow-hidden text-[#252620] flex flex-col relative">
-      {/* EDITORIAL TOP HEADER BAR */}
+      {theme}
       <header className="avatar-header shrink-0 px-3 sm:px-8 flex items-center justify-between gap-2 z-30 relative">
         {/* Left White Pill Tabs ('Sessions' & 'Study Tools' — matching 'Work' & 'About us' pills) */}
         <div className="flex items-center gap-2">
@@ -727,8 +881,8 @@ export default function App() {
             onClick={() => setDrawerTab((t) => (t === "sessions" ? null : "sessions"))}
             className={`px-2 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition shadow-2xs cursor-pointer ${
               drawerTab === "sessions"
-                ? "bg-[#141414] text-[#FAF6F5]"
-                : "bg-[#FAF6F5] hover:bg-white text-[#141414] border border-[#141414]/10"
+                ? "bg-[#141414] text-[#FFFFFF]"
+                : "bg-[#FFFFFF] hover:bg-white text-[#141414] border border-[#141414]/10"
             }`}
           >
             Sessions ({sessions.length})
@@ -739,8 +893,8 @@ export default function App() {
             onClick={() => setDrawerTab((t) => (t === "tools" ? null : "tools"))}
             className={`px-2 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition shadow-2xs flex items-center gap-1.5 cursor-pointer ${
               drawerTab === "tools"
-                ? "bg-[#141414] text-[#FAF6F5]"
-                : "bg-[#FAF6F5] hover:bg-white text-[#141414] border border-[#141414]/10"
+                ? "bg-[#141414] text-[#FFFFFF]"
+                : "bg-[#FFFFFF] hover:bg-white text-[#141414] border border-[#141414]/10"
             }`}
           >
             <span>Study Tools</span>
@@ -751,7 +905,7 @@ export default function App() {
             type="button"
             onClick={() => handleNewChat()}
             title="Start new learning session"
-            className="hidden sm:inline-flex px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#FAF6F5]/80 hover:bg-[#FAF6F5] text-[#141414] border border-[#141414]/10 transition cursor-pointer"
+            className="hidden sm:inline-flex px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#FFFFFF]/80 hover:bg-[#FFFFFF] text-[#141414] border border-[#141414]/10 transition cursor-pointer"
           >
             + New
           </button>
@@ -760,18 +914,17 @@ export default function App() {
         {/* Center Brand Wordmark ('AVATAR' in burnt orange — matching 'TWO 26') */}
         <button
           type="button"
-          onClick={() => handleNewChat("Deadlocks & Prevention (OS)", "explain")}
-          className="avatar-brand font-grotesk font-bold text-lg sm:text-2xl tracking-tight text-[#8B330E] hover:opacity-85 transition select-none cursor-pointer"
+          onClick={()=>{endVoiceCall();stopAudio();showHome(true);window.scrollTo(0,0)}} className="avatar-brand font-grotesk font-bold text-lg sm:text-2xl tracking-tight text-[#141A24] hover:opacity-85 transition select-none cursor-pointer"
         >
-          AVATAR
+          ← Avatar
         </button>
 
         {/* Right Telemetry + Language Switcher + Black Pill CTA with Orange Dot */}
         <div className="flex items-center gap-2 sm:gap-3">
           <div className="hidden xl:flex flex-col items-end text-[10px] leading-tight font-medium text-[#141414]/75">
             <span className="flex items-center gap-1.5">
-              <span className={`w-1.5 h-1.5 rounded-full ${status.aiConfigured ? "bg-emerald-600" : "bg-amber-600"}`} />
-              {status.aiConfigured ? `AI: ${status.provider}` : "Practice demo"}
+              <span className={`w-1.5 h-1.5 rounded-full ${local ? "bg-black" : status.aiConfigured ? "bg-emerald-600" : "bg-amber-600"}`} />
+              {local ? "Device AI" : status.aiConfigured ? `AI: ${status.provider}` : "Practice demo"}
             </span>
             <span className="flex items-center gap-1.5">
               <span
@@ -788,15 +941,15 @@ export default function App() {
             <button
               type="button"
               onClick={() => setLangMenuOpen((o) => !o)}
-              className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FAF6F5] hover:bg-white text-[#141414] border border-[#141414]/10 flex items-center gap-1.5 shadow-2xs transition cursor-pointer"
+              className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FFFFFF] hover:bg-white text-[#141414] border border-[#141414]/10 flex items-center gap-1.5 shadow-2xs transition cursor-pointer"
             >
-              <span className="text-[10px] font-bold text-[#E54E0E]">{selectedLangObj.short}</span>
+              <span className="text-[10px] font-bold text-[#FF6A2B]">{selectedLangObj.short}</span>
               <span className="hidden md:inline">{selectedLangObj.label}</span>
               <span className="text-[10px] opacity-60">▾</span>
             </button>
 
             {langMenuOpen && (
-              <div className="absolute right-0 mt-2 w-52 rounded-2xl bg-[#FAF6F5] border-2 border-[#141414] shadow-xl p-1.5 z-50 animate-msg-in">
+              <div className="absolute right-0 mt-2 w-52 rounded-2xl bg-[#FFFFFF] border-2 border-[#141414] shadow-xl p-1.5 z-50 animate-msg-in">
                 <div className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#141414]/50">
                   Language
                 </div>
@@ -813,8 +966,8 @@ export default function App() {
                       }}
                       className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition cursor-pointer ${
                         selected
-                          ? "bg-[#141414] text-[#FAF6F5] font-semibold"
-                          : "text-[#141414] hover:bg-[#F3E4E3]"
+                          ? "bg-[#141414] text-[#FFFFFF] font-semibold"
+                          : "text-[#141414] hover:bg-[#EEF2F7]"
                       }`}
                     >
                       <span>{l.label}</span>
@@ -835,19 +988,20 @@ export default function App() {
               setVoiceOn(next);
               if (!next) { stopAudio(); if (voiceSessionRef.current) resumeVoiceListening(); }
             }}
-            className="pl-3.5 pr-1.5 py-1 rounded-full bg-[#141414] hover:bg-[#262626] text-[#FAF6F5] text-xs font-semibold flex items-center gap-2 shadow-sm transition cursor-pointer"
+            className="pl-3.5 pr-1.5 py-1 rounded-full bg-[#141414] hover:bg-[#262626] text-[#FFFFFF] text-xs font-semibold flex items-center gap-2 shadow-sm transition cursor-pointer"
           >
             <span>{voiceOn ? "Voice On" : "Muted"}</span>
             <span
               className={`w-5 h-5 rounded-full flex items-center justify-center ${
-                voiceOn ? "bg-[#E54E0E]" : "bg-neutral-600"
+                voiceOn ? "bg-[#FF6A2B]" : "bg-neutral-600"
               }`}
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#FAF6F5]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FFFFFF]" />
             </span>
           </button>
         </div>
       </header>
+      <button className="device" disabled={!!progress||loading} onClick={enable}>{progress||(local?'Device AI on · May make mistakes · Turn off':'Enable free Device AI ↓')}</button>
 
       {/* SLIDE-OVER STUDIO DRAWER (SESSIONS, TOPIC, STUDY TOOLS, MASTERY) */}
       {drawerTab && (
@@ -857,10 +1011,10 @@ export default function App() {
             className="fixed inset-0 bg-[#141414]/40 backdrop-blur-xs"
             aria-hidden="true"
           />
-          <aside className="relative w-80 max-w-[88vw] h-full bg-[#FAF6F5] border-r-2 border-[#141414] p-5 flex flex-col justify-between z-10 shadow-2xl animate-msg-in">
+          <aside className="relative w-80 max-w-[88vw] h-full bg-[#FFFFFF] border-r-2 border-[#141414] p-5 flex flex-col justify-between z-10 shadow-2xl animate-msg-in">
             <div className="space-y-5 overflow-y-auto flex-1 pr-1">
               <div className="flex items-center justify-between border-b border-[#141414]/15 pb-3">
-                <span className="font-poster text-xl tracking-wide text-[#E54E0E]">
+                <span className="font-poster text-xl tracking-wide text-[#FF6A2B]">
                   {drawerTab === "sessions" ? "LEARNING SESSIONS" : "STUDY STUDIO TOOLS"}
                 </span>
                 <button
@@ -888,7 +1042,7 @@ export default function App() {
                     }));
                   }}
                   placeholder="Enter any topic..."
-                  className="w-full rounded-xl bg-white border-2 border-[#141414] px-3 py-2 text-xs font-semibold text-[#141414] focus:outline-none focus:border-[#E54E0E]"
+                  className="w-full rounded-xl bg-white border-2 border-[#141414] px-3 py-2 text-xs font-semibold text-[#141414] focus:outline-none focus:border-[#FF6A2B]"
                 />
               </div>
 
@@ -905,7 +1059,7 @@ export default function App() {
                         setNotes("");
                         setNotesFileName("");
                       }}
-                      className="text-[11px] font-bold text-[#E54E0E] hover:underline cursor-pointer"
+                      className="text-[11px] font-bold text-[#FF6A2B] hover:underline cursor-pointer"
                     >
                       Clear
                     </button>
@@ -915,7 +1069,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="w-full mb-2 py-2 px-3 rounded-xl bg-[#141414] hover:bg-[#E54E0E] text-[#FAF6F5] text-xs font-semibold transition cursor-pointer"
+                  className="w-full mb-2 py-2 px-3 rounded-xl bg-[#141414] hover:bg-[#FF6A2B] text-[#FFFFFF] text-xs font-semibold transition cursor-pointer"
                 >
                   + Upload Notes File (.txt, .md, code)
                 </button>
@@ -950,7 +1104,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => handleNewChat()}
-                    className="text-xs font-bold text-[#E54E0E] hover:underline cursor-pointer"
+                    className="text-xs font-bold text-[#FF6A2B] hover:underline cursor-pointer"
                   >
                     + New Session
                   </button>
@@ -973,8 +1127,8 @@ export default function App() {
                         }}
                         className={`group flex items-center justify-between px-3 py-2.5 rounded-xl text-xs cursor-pointer transition ${
                           isCurrent
-                            ? "bg-[#E54E0E] text-white font-semibold"
-                            : "bg-white hover:bg-[#F3E4E3] text-[#141414] border border-[#141414]/15"
+                            ? "bg-[#FF6A2B] text-white font-semibold"
+                            : "bg-white hover:bg-[#EEF2F7] text-[#141414] border border-[#141414]/15"
                         }`}
                       >
                         <div className="truncate pr-2 flex-1">
@@ -1052,12 +1206,12 @@ export default function App() {
       {/* BROWSER VOICE SESSION BANNER */}
       {callStatus !== "idle" && (
         <div className="px-4 sm:px-8 z-20 relative">
-          <div className="max-w-4xl mx-auto rounded-full bg-[#141414] text-[#FAF6F5] px-4 py-2 shadow-lg flex flex-wrap items-center justify-between gap-3 animate-msg-in">
+          <div className="max-w-4xl mx-auto rounded-full bg-[#141414] text-[#FFFFFF] px-4 py-2 shadow-lg flex flex-wrap items-center justify-between gap-3 animate-msg-in">
             <div className="flex items-center gap-2.5">
               <span className="inline-flex items-end gap-0.5 h-3.5">
-                <span className="w-0.5 bg-[#E54E0E] eq-bar-1" />
+                <span className="w-0.5 bg-[#FF6A2B] eq-bar-1" />
                 <span className="w-0.5 bg-[#FF7A45] eq-bar-2" />
-                <span className="w-0.5 bg-[#E54E0E] eq-bar-3" />
+                <span className="w-0.5 bg-[#FF6A2B] eq-bar-3" />
               </span>
               <span className="text-xs font-semibold">
                 {callStatus === "connecting"
@@ -1070,7 +1224,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={endVoiceCall}
-                className="px-3 py-1 rounded-full text-xs font-semibold bg-[#E54E0E] hover:bg-[#C83E06] text-white transition cursor-pointer"
+                className="px-3 py-1 rounded-full text-xs font-semibold bg-[#FF6A2B] hover:bg-[#C83E06] text-white transition cursor-pointer"
               >
                 End Call
               </button>
@@ -1085,12 +1239,12 @@ export default function App() {
           {activeSession.messages.length === 0 ? (
             /* BOLD RETRO-EDITORIAL HERO SECTION */
             <div className="pt-4 sm:pt-9 pb-5 flex flex-col items-center text-center animate-msg-in">
-              <div className="w-full max-w-3xl rounded-[28px] border border-[#D5B9B2] bg-[#FFF9F6] px-5 py-5 sm:px-8 sm:py-7 grid sm:grid-cols-[1.25fr_1fr] items-center text-left gap-2 sm:gap-5">
+              <div className="w-full max-w-3xl rounded-[28px] border border-[#CBD5E1] bg-[#F8FAFC] px-5 py-5 sm:px-8 sm:py-7 grid sm:grid-cols-[1.25fr_1fr] items-center text-left gap-2 sm:gap-5">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#9B320F]">Your study space</p>
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#475569]">Your study space</p>
                   <h1 className="font-grotesk text-3xl sm:text-5xl font-bold leading-[1.05] tracking-tight mt-2">Understand it.<br />Explain it back.</h1>
-                  <p className="mt-3 max-w-md text-sm leading-relaxed text-[#51423C]">Ask a school question up to Class 10, try a starter lesson, or take a quick quiz.</p>
-                  <p className="mt-3 text-xs font-semibold text-[#75351E]">{status.aiConfigured ? "AI tutor available" : "School Q&A · built-in English answers"}</p>
+                  <p className="mt-3 max-w-md text-sm leading-relaxed text-[#51423C]">Try a lesson or enable Device AI to ask about other topics.</p>
+                  <p className="mt-3 text-xs font-semibold text-[#475569]">{local ? "Device AI" : status.aiConfigured ? "AI tutor available" : "School Q&A · built-in English answers"}</p>
                 </div>
                 <div className="hidden sm:block"><EditorialPlacardIllustration /></div>
               </div>
@@ -1103,20 +1257,20 @@ export default function App() {
                     key={card.title}
                     type="button"
                     onClick={() => sendMessage(card.prompt, card.topic, card.mode)}
-                    className="group text-left p-3.5 rounded-2xl bg-[#FFF9F6] hover:bg-[#141414] border border-[#D5B9B2] hover:-translate-y-0.5 transition-[background-color,transform,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-[#9B320F] flex items-center justify-between gap-3 cursor-pointer"
+                    className="group text-left p-3.5 rounded-2xl bg-[#F8FAFC] hover:bg-[#141414] border border-[#CBD5E1] hover:-translate-y-0.5 transition-[background-color,transform,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-[#475569] flex items-center justify-between gap-3 cursor-pointer"
                   >
                     <div className="min-w-0">
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#E54E0E] group-hover:text-[#FF7A45]">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#FF6A2B] group-hover:text-[#FF7A45]">
                         {card.domain} · {card.mode}
                       </div>
-                      <div className="font-grotesk text-sm font-bold text-[#141414] group-hover:text-[#FAF6F5] truncate">
+                      <div className="font-grotesk text-sm font-bold text-[#141414] group-hover:text-[#FFFFFF] truncate">
                         {card.title}
                       </div>
-                      <div className="text-xs text-[#141414]/65 group-hover:text-[#FAF6F5]/75 truncate">
+                      <div className="text-xs text-[#141414]/65 group-hover:text-[#FFFFFF]/75 truncate">
                         {card.subtitle}
                       </div>
                     </div>
-                    <span className="w-7 h-7 rounded-full bg-[#E54E0E] text-white flex items-center justify-center text-xs font-bold shrink-0 group-hover:translate-x-0.5 transition-transform">
+                    <span className="w-7 h-7 rounded-full bg-[#FF6A2B] text-white flex items-center justify-center text-xs font-bold shrink-0 group-hover:translate-x-0.5 transition-transform">
                       →
                     </span>
                   </button>
@@ -1127,9 +1281,9 @@ export default function App() {
             /* ACTIVE CONVERSATION STREAM */
             <div className="py-4 space-y-4 max-w-3xl mx-auto">
               {/* Active Topic + Mode Strip */}
-              <div className="rounded-2xl bg-[#FAF6F5] border-2 border-[#141414] px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="rounded-2xl bg-[#FFFFFF] border-2 border-[#141414] px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div className="flex items-center gap-2 font-bold">
-                  <span className="px-2 py-0.5 rounded-full bg-[#E54E0E] text-white text-[10px] uppercase">
+                  <span className="px-2 py-0.5 rounded-full bg-[#FF6A2B] text-white text-[10px] uppercase">
                     {selectedModeObj.tag}
                   </span>
                   <span className="truncate max-w-[240px] sm:max-w-md">{activeSession.topic}</span>
@@ -1185,14 +1339,14 @@ export default function App() {
                     <div
                       className={`max-w-[85%] rounded-2xl px-4 py-3.5 ${
                         isUser
-                          ? "bg-[#141414] text-[#FAF6F5] rounded-br-xs whitespace-pre-wrap text-sm"
-                          : "bg-[#FAF6F5] text-[#141414] border-2 border-[#141414] rounded-bl-xs shadow-xs"
+                          ? "bg-[#141414] text-[#FFFFFF] rounded-br-xs whitespace-pre-wrap text-sm"
+                          : "bg-[#FFFFFF] text-[#141414] border-2 border-[#141414] rounded-bl-xs shadow-xs"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-4 mb-1.5">
                         <span
                           className={`text-[10px] font-bold uppercase tracking-wider ${
-                            isUser ? "text-[#FF7A45]" : "text-[#E54E0E]"
+                            isUser ? "text-[#FF7A45]" : "text-[#FF6A2B]"
                           }`}
                         >
                           {isUser
@@ -1206,14 +1360,14 @@ export default function App() {
                           <button
                             type="button"
                             onClick={() => (isPlaying ? stopAudio() : speakReply(m.content, i))}
-                            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#141414] hover:text-[#E54E0E] transition cursor-pointer"
+                            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#141414] hover:text-[#FF6A2B] transition cursor-pointer"
                           >
                             {isPlaying ? (
                               <>
                                 <span className="inline-flex items-end gap-0.5 h-3">
-                                  <span className="w-0.5 bg-[#E54E0E] eq-bar-1" />
-                                  <span className="w-0.5 bg-[#E54E0E] eq-bar-2" />
-                                  <span className="w-0.5 bg-[#E54E0E] eq-bar-3" />
+                                  <span className="w-0.5 bg-[#FF6A2B] eq-bar-1" />
+                                  <span className="w-0.5 bg-[#FF6A2B] eq-bar-2" />
+                                  <span className="w-0.5 bg-[#FF6A2B] eq-bar-3" />
                                 </span>
                                 <span>Stop</span>
                               </>
@@ -1244,8 +1398,8 @@ export default function App() {
                                 }}
                                 className={`text-left p-2.5 rounded-xl border-2 text-xs font-semibold transition cursor-pointer ${
                                   isPicked
-                                    ? "bg-[#E54E0E] border-[#141414] text-white"
-                                    : "bg-white hover:bg-[#F3E4E3] border-[#141414]/25 hover:border-[#141414] text-[#141414] disabled:opacity-55"
+                                    ? "bg-[#FF6A2B] border-[#141414] text-white"
+                                    : "bg-white hover:bg-[#EEF2F7] border-[#141414]/25 hover:border-[#141414] text-[#141414] disabled:opacity-55"
                                 }`}
                               >
                                 <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#141414] text-white font-bold text-[11px] mr-2">
@@ -1276,7 +1430,7 @@ export default function App() {
                             type="button"
                             disabled={loading}
                             onClick={() => sendMessage("Explain that much more simply with an everyday analogy.")}
-                            className="hover:text-[#E54E0E] transition cursor-pointer"
+                            className="hover:text-[#FF6A2B] transition cursor-pointer"
                           >
                             Explain Simpler
                           </button>
@@ -1288,7 +1442,7 @@ export default function App() {
               })}
 
               {loading && (
-                <div className="text-xs font-bold text-[#141414] bg-[#FAF6F5] border-2 border-[#141414] rounded-2xl px-4 py-2.5 w-fit animate-msg-in">
+                <div className="text-xs font-bold text-[#141414] bg-[#FFFFFF] border-2 border-[#141414] rounded-2xl px-4 py-2.5 w-fit animate-msg-in">
                   Avatar is preparing a reply...
                 </div>
               )}
@@ -1304,7 +1458,7 @@ export default function App() {
         <div className="avatar-dock px-3.5 sm:px-8 pb-3.5 pt-2">
           <div className="max-w-3xl mx-auto">
             {error && (
-              <div className="mb-2 px-4 py-2 rounded-full bg-[#141414] text-[#FAF6F5] text-xs font-medium flex items-center justify-between gap-3">
+              <div className="mb-2 px-4 py-2 rounded-full bg-[#141414] text-[#FFFFFF] text-xs font-medium flex items-center justify-between gap-3">
                 <span>{error}</span>
                 <button
                   type="button"
@@ -1321,7 +1475,7 @@ export default function App() {
                 e.preventDefault();
                 sendMessage(inputText);
               }}
-              className="rounded-3xl sm:rounded-full bg-[#FAF6F5] border border-[#CBBAB1] shadow-sm p-1.5 flex flex-wrap sm:flex-nowrap items-center gap-1.5 relative"
+              className="rounded-3xl sm:rounded-full bg-[#FFFFFF] border border-[#CBBAB1] shadow-sm p-1.5 flex flex-wrap sm:flex-nowrap items-center gap-1.5 relative"
             >
               {/* Upload Attachment '+' */}
               <button
@@ -1339,7 +1493,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setModeMenuOpen((o) => !o)}
-                  className="h-9 px-3 rounded-full text-xs font-bold bg-white hover:bg-[#F3E4E3] text-[#141414] border border-[#141414]/20 flex items-center gap-1.5 transition cursor-pointer"
+                  className="h-9 px-3 rounded-full text-xs font-bold bg-white hover:bg-[#EEF2F7] text-[#141414] border border-[#141414]/20 flex items-center gap-1.5 transition cursor-pointer"
                 >
                   <span className={`w-2 h-2 rounded-full ${selectedModeObj.dotColor}`} />
                   <span>{selectedModeObj.label}</span>
@@ -1347,7 +1501,7 @@ export default function App() {
                 </button>
 
                 {modeMenuOpen && (
-                  <div className="absolute bottom-11 left-0 w-64 rounded-2xl bg-[#FAF6F5] border-2 border-[#141414] shadow-xl p-1.5 z-50 animate-msg-in">
+                  <div className="absolute bottom-11 left-0 w-64 rounded-2xl bg-[#FFFFFF] border-2 border-[#141414] shadow-xl p-1.5 z-50 animate-msg-in">
                     <div className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#141414]/50">
                       Tutor Mode
                     </div>
@@ -1363,8 +1517,8 @@ export default function App() {
                           }}
                           className={`w-full text-left px-3 py-2 rounded-xl transition cursor-pointer ${
                             selected
-                              ? "bg-[#141414] text-[#FAF6F5]"
-                              : "text-[#141414] hover:bg-[#F3E4E3]"
+                              ? "bg-[#141414] text-[#FFFFFF]"
+                              : "text-[#141414] hover:bg-[#EEF2F7]"
                           }`}
                         >
                           <div className="flex items-center justify-between text-xs font-bold">
@@ -1386,7 +1540,7 @@ export default function App() {
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
                 aria-label="Your question"
-                placeholder="Ask a school question…"
+                placeholder="Ask your question…"
                 className="avatar-question flex-1 min-w-[160px] bg-transparent px-2.5 py-1.5 text-sm font-medium text-[#141414] placeholder:text-[#141414]/45 focus:outline-none"
               />
 
@@ -1397,16 +1551,16 @@ export default function App() {
                     type="button"
                     onClick={startVoiceCall}
                     disabled={loading}
-                    className="h-9 px-3.5 rounded-full text-xs font-bold bg-[#141414] hover:bg-[#2A2A2A] text-[#FAF6F5] flex items-center gap-2 shrink-0 transition cursor-pointer"
+                    className="h-9 px-3.5 rounded-full text-xs font-bold bg-[#141414] hover:bg-[#2A2A2A] text-[#FFFFFF] flex items-center gap-2 shrink-0 transition cursor-pointer"
                   >
-                    <span className="w-2 h-2 rounded-full bg-[#E54E0E]" />
+                    <span className="w-2 h-2 rounded-full bg-[#FF6A2B]" />
                     <span>Start Voice</span>
                   </button>
                 ) : (
                   <button
                     type="button"
                     onClick={endVoiceCall}
-                    className="h-9 px-3.5 rounded-full text-xs font-bold bg-[#E54E0E] text-white flex items-center gap-1.5 shrink-0 animate-pulse cursor-pointer"
+                    className="h-9 px-3.5 rounded-full text-xs font-bold bg-[#FF6A2B] text-white flex items-center gap-1.5 shrink-0 animate-pulse cursor-pointer"
                   >
                     <span>{callStatus === "connecting" ? "Connecting..." : "End Call"}</span>
                   </button>
@@ -1416,7 +1570,7 @@ export default function App() {
                   type="submit"
                   disabled={loading || !inputText.trim()}
                   title="Send message"
-                  className="w-9 h-9 rounded-full bg-[#E54E0E] hover:bg-[#C83E06] disabled:bg-[#141414]/20 text-white flex items-center justify-center text-sm font-bold shrink-0 transition cursor-pointer"
+                  className="w-9 h-9 rounded-full bg-[#FF6A2B] hover:bg-[#C83E06] disabled:bg-[#141414]/20 text-white flex items-center justify-center text-sm font-bold shrink-0 transition cursor-pointer"
                 >
                   →
                 </button>
