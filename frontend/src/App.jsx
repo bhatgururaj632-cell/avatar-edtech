@@ -111,96 +111,6 @@ function extractMcqOptions(text) {
     : { options: [], cleanText: text };
 }
 
-// Editorial Agency Illustration inspired by the reference image (Walking Placard Learners + Companion Cat)
-function EditorialPlacardIllustration() {
-  return (
-    <svg
-      viewBox="0 0 540 215"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="w-full max-w-[440px] h-auto select-none mx-auto"
-      aria-label="AVATAR Editorial Illustration"
-    >
-      {/* Left Walking Companion Cat */}
-      <g transform="translate(26, 136)">
-        <path d="M 10 35 C 0 28, -2 16, 6 12" stroke="#141414" strokeWidth="3.5" strokeLinecap="round" />
-        <ellipse cx="34" cy="40" rx="22" ry="12" fill="#FF6A2B" stroke="#141414" strokeWidth="2.5" />
-        <circle cx="55" cy="28" r="11" fill="#FF6A2B" stroke="#141414" strokeWidth="2.5" />
-        <polygon points="47,20 49,10 55,18" fill="#FF6A2B" stroke="#141414" strokeWidth="2.2" />
-        <polygon points="57,18 62,10 64,20" fill="#FF6A2B" stroke="#141414" strokeWidth="2.2" />
-        <circle cx="59" cy="27" r="1.8" fill="#141414" />
-        <path d="M 20 50 L 16 68 M 30 51 L 32 68 M 44 50 L 42 68 M 52 48 L 58 66" stroke="#141414" strokeWidth="3" strokeLinecap="round" />
-        <path d="M 24 34 L 27 42 M 33 33 L 35 42 M 41 34 L 43 41" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" />
-      </g>
-
-      {/* Left Character Carrying 'AVA' Sign */}
-      <g transform="translate(150, 14)">
-        {/* Legs */}
-        <path d="M 42 126 L 26 184 L 14 188" stroke="#141414" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M 42 126 L 26 184" stroke="#FFFFFF" strokeWidth="7" strokeLinecap="round" />
-        <path d="M 56 126 L 72 184 L 84 188" stroke="#141414" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M 56 126 L 72 184" stroke="#FFFFFF" strokeWidth="7" strokeLinecap="round" />
-        {/* Torso */}
-        <rect x="33" y="54" width="32" height="74" rx="12" fill="#FF6A2B" stroke="#141414" strokeWidth="2.5" />
-        {/* Head */}
-        <circle cx="49" cy="34" r="14" fill="#F6C3B0" stroke="#141414" strokeWidth="2.5" />
-        <path d="M 35 30 C 36 16, 62 16, 63 30 C 57 24, 42 24, 35 30 Z" fill="#6E2C1B" stroke="#141414" strokeWidth="2" />
-        {/* Sunglasses */}
-        <rect x="44" y="29" width="16" height="6" rx="2" fill="#141414" />
-        {/* Placard Board 'AVA' */}
-        <g transform="rotate(-3 52 92)">
-          <rect x="10" y="64" width="84" height="54" rx="4" fill="#FFFFFF" stroke="#141414" strokeWidth="2.5" />
-          <text x="52" y="99" textAnchor="middle" fill="#FF6A2B" fontFamily="Space Grotesk, sans-serif" fontWeight="800" fontSize="24" letterSpacing="1">
-            AVA
-          </text>
-        </g>
-        {/* Holding Hand */}
-        <circle cx="88" cy="90" r="6" fill="#F6C3B0" stroke="#141414" strokeWidth="2.2" />
-      </g>
-
-      {/* Right Character Carrying 'TAR' Sign */}
-      <g transform="translate(274, 16)">
-        {/* Legs in Burnt Orange Trousers */}
-        <path d="M 44 124 L 30 182 L 18 186" stroke="#141414" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M 44 124 L 30 182" stroke="#FF6A2B" strokeWidth="7" strokeLinecap="round" />
-        <path d="M 58 124 L 74 182 L 86 186" stroke="#141414" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M 58 124 L 74 182" stroke="#FF6A2B" strokeWidth="7" strokeLinecap="round" />
-        {/* Torso */}
-        <rect x="35" y="54" width="32" height="72" rx="12" fill="#FFFFFF" stroke="#141414" strokeWidth="2.5" />
-        {/* Hair & Head */}
-        <path d="M 35 28 C 32 42, 34 54, 40 58 L 62 58 C 66 50, 66 36, 62 26 Z" fill="#6E2C1B" stroke="#141414" strokeWidth="2.2" />
-        <circle cx="48" cy="33" r="13" fill="#F6C3B0" stroke="#141414" strokeWidth="2.5" />
-        <circle cx="44" cy="32" r="1.8" fill="#141414" />
-        {/* Graduation Cap Mini Accent */}
-        <polygon points="48,10 31,17 48,23 65,17" fill="#141414" />
-        {/* Placard Board 'TAR' */}
-        <g transform="rotate(3 54 90)">
-          <rect x="12" y="62" width="84" height="54" rx="4" fill="#FFFFFF" stroke="#141414" strokeWidth="2.5" />
-          <text x="54" y="97" textAnchor="middle" fill="#FF6A2B" fontFamily="Space Grotesk, sans-serif" fontWeight="800" fontSize="24" letterSpacing="1">
-            TAR
-          </text>
-        </g>
-        {/* Holding Hands */}
-        <circle cx="16" cy="90" r="6" fill="#F6C3B0" stroke="#141414" strokeWidth="2.2" />
-        <circle cx="78" cy="68" r="5.5" fill="#F6C3B0" stroke="#141414" strokeWidth="2.2" />
-      </g>
-
-      {/* Right Walking Tuxedo Cat */}
-      <g transform="translate(425, 134)">
-        <path d="M 62 34 C 72 24, 74 14, 66 10" stroke="#141414" strokeWidth="3.5" strokeLinecap="round" />
-        <ellipse cx="38" cy="40" rx="22" ry="12" fill="#FFFFFF" stroke="#141414" strokeWidth="2.5" />
-        <path d="M 32 29 C 38 29, 44 33, 44 40 L 28 40 Z" fill="#141414" />
-        <circle cx="17" cy="28" r="11" fill="#FFFFFF" stroke="#141414" strokeWidth="2.5" />
-        <path d="M 8 24 C 12 18, 19 18, 22 25 Z" fill="#141414" />
-        <polygon points="9,20 11,10 17,18" fill="#141414" />
-        <polygon points="19,18 24,10 26,20" fill="#141414" />
-        <circle cx="13" cy="27" r="1.8" fill="#141414" />
-        <path d="M 20 50 L 14 68 M 28 51 L 28 68 M 44 50 L 42 68 M 52 48 L 58 66" stroke="#141414" strokeWidth="3" strokeLinecap="round" />
-      </g>
-    </svg>
-  );
-}
-
 function RichMessageBody({ text }) {
   const [copiedBlock, setCopiedBlock] = useState(null);
 
@@ -440,6 +350,14 @@ const theme=<style>{`@import url('https://fonts.googleapis.com/css2?family=Instr
 #faq details{border-top:1px solid #94a3b8;padding:24px 0;line-height:1.7}
 #faq summary{font-weight:600;cursor:pointer;font-size:19px}
 #faq a{display:inline-block;margin-top:40px}
+.study-wave{position:relative;isolation:isolate;overflow:hidden;height:180px;mask-image:linear-gradient(to right,transparent,#000 15%,#000 85%,transparent)}
+.study-wave .waves{top:-16%;height:120%;z-index:0}
+.study-wave .waves path{stroke-width:4}
+.study-wave .waves g[mask]{mask:none}
+.study-wave .ridge path{stroke-width:6}
+.study-wave .ridge circle{r:17px}
+.avatar-shell .font-grotesk{font-family:'Instrument Sans',Inter,sans-serif}
+@media(max-width:639px){.study-wave{height:70px}.study-wave .waves{height:260%;top:-110%}}
 .device{display:block;background:#141a24;color:white;padding:9px 16px;border-radius:30px;font:500 13px Inter,sans-serif;margin:6px auto;max-width:94%}
 @media(max-width:760px){
 .avhome .small,.links{display:none}.hamb{display:block;font-size:24px}
@@ -1242,11 +1160,11 @@ export default function App() {
               <div className="w-full max-w-3xl rounded-[28px] border border-[#CBD5E1] bg-[#F8FAFC] px-5 py-5 sm:px-8 sm:py-7 grid sm:grid-cols-[1.25fr_1fr] items-center text-left gap-2 sm:gap-5">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#475569]">Your study space</p>
-                  <h1 className="font-grotesk text-3xl sm:text-5xl font-bold leading-[1.05] tracking-tight mt-2">Understand it.<br />Explain it back.</h1>
-                  <p className="mt-3 max-w-md text-sm leading-relaxed text-[#51423C]">Try a lesson or enable Device AI to ask about other topics.</p>
+                  <h1 className="font-grotesk text-3xl sm:text-5xl font-bold leading-[1.05] tracking-tight mt-2">What would you<br />like to learn?</h1>
+                  <p className="mt-3 max-w-md text-sm leading-relaxed text-[#51423C]">{local ? "Ask a question in your own words." : "Pick a lesson or turn on Device AI for more topics."}</p>
                   <p className="mt-3 text-xs font-semibold text-[#475569]">{local ? "Device AI" : status.aiConfigured ? "AI tutor available" : "School Q&A · built-in English answers"}</p>
                 </div>
-                <div className="hidden sm:block"><EditorialPlacardIllustration /></div>
+                <div className="study-wave"><Waves/></div>
               </div>
               <h2 className="w-full max-w-3xl mt-4 text-left font-grotesk text-base font-bold">Try a topic</h2>
 
